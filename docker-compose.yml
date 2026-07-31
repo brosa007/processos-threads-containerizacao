@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Orquestracao dos servicos da aplicacao "Restaurante Concorrente".
+#
+#   app          -> executa uma unica simulacao (modo threads por padrao)
+#   experimentos -> roda a suite completa DENTRO do container e grava o CSV
+#                   em ./results (volume compartilhado) para a comparacao
+#                   nativo x Docker.
+#
+# Exemplos:
+#   docker compose run --rm app
+#   docker compose run --rm app --modo processos --operacoes 1000000
+#   docker compose run --rm experimentos
+# ---------------------------------------------------------------------------
+services:
+  app:
+    build: .
+    image: restaurante-concorrente
+    container_name: restaurante-app
+    # os argumentos passados apos 'run' sobrescrevem o CMD e chegam a CLI.
+    command: ["--modo", "threads", "--threads", "8", "--operacoes", "100000"]
+
+  experimentos:
+    build: .
+    image: restaurante-concorrente
+    container_name: restaurante-experimentos
+    # sobrescreve o ENTRYPOINT para rodar o executor de experimentos.
+    entrypoint: ["python", "-m", "experimentos.run_experiments"]
+    command: []
+    volumes:
+      # o CSV gerado no container fica visivel no host (./results).
+      - ./results:/app/results

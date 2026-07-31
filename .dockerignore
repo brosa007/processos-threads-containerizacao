@@ -1,0 +1,14 @@
+# Arquivos que NAO devem entrar na imagem Docker
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.venv/
+venv/
+relatorio/Relatorio.pdf
+# mantem a pasta results fora da imagem (é montada como volume)
+results/*.png
+results/*.csv
+*.md
+!README.md

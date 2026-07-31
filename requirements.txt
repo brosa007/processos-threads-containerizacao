@@ -1,0 +1,7 @@
+# Dependencias da aplicacao "Restaurante Concorrente"
+# psutil    -> coleta de uso de CPU e memoria do processo (e filhos)
+# matplotlib -> geracao automatica dos graficos de desempenho
+psutil==7.2.2
+matplotlib==3.11.1
+# reportlab -> geracao do relatorio em PDF
+reportlab==4.4.4
